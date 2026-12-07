@@ -1,69 +1,206 @@
-<x-layouts::auth :title="__('Register')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+@extends('layouts.app')
 
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
-            @csrf
-            <!-- Name -->
-            <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
-                type="text"
-                required
-                autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
-            />
+@section('content')
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
+<section class="auth-pagina">
 
-            <!-- Password -->
-            <flux:input
-                name="password"
-                :label="__('Password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+    <a href="{{ route('home') }}" class="auth-volver">
+        ← Volver a CaféMR
+    </a>
 
-            <!-- Confirm Password -->
-            <flux:input
-                name="password_confirmation"
-                :label="__('Confirm password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+    <div class="auth-contenedor">
 
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
-                    {{ __('Create account') }}
-                </flux:button>
+        <div class="auth-presentacion">
+
+            <div class="auth-logo">
+                CaféMR
             </div>
-        </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Already have an account?') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
+            <span class="auth-etiqueta">
+                Tu cafetería online
+            </span>
+
+            <h2>
+                Tu próximo café empieza acá.
+            </h2>
+
+            <p>
+                Creá tu cuenta para explorar nuestro menú,
+                elegir tus productos favoritos y realizar
+                pedidos de manera sencilla.
+            </p>
+
         </div>
+
+        <div class="auth-formulario-contenedor">
+
+            <h1 class="auth-titulo">
+                Crear cuenta
+            </h1>
+
+            <p class="auth-descripcion">
+                Completá tus datos para registrarte en CaféMR.
+            </p>
+
+            @if($errors->any())
+                <div class="auth-alerta auth-alerta-error">
+                    Revisá los datos ingresados e intentá nuevamente.
+                </div>
+            @endif
+
+            <form
+                method="POST"
+                action="{{ route('register.store') }}"
+                class="auth-formulario"
+            >
+                @csrf
+
+                <div class="auth-campo">
+                    <label for="name">
+                        Nombre y apellido
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        value="{{ old('name') }}"
+                        placeholder="Ingresá tu nombre y apellido"
+                        autocomplete="name"
+                        maxlength="255"
+                        required
+                        autofocus
+                    >
+
+                    @error('name')
+                        <p class="auth-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="auth-campo">
+                    <label for="email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        value="{{ old('email') }}"
+                        placeholder="ejemplo@gmail.com"
+                        autocomplete="email"
+                        maxlength="255"
+                        required
+                    >
+
+                    @error('email')
+                        <p class="auth-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="auth-fila">
+
+                    <div class="auth-campo">
+                        <label for="telefono">
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="telefono"
+                            id="telefono"
+                            value="{{ old('telefono') }}"
+                            placeholder="1123456789"
+                            autocomplete="tel"
+                            maxlength="30"
+                            required
+                        >
+
+                        @error('telefono')
+                            <p class="auth-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="auth-campo">
+                        <label for="direccion">
+                            Dirección
+                        </label>
+
+                        <input
+                            type="text"
+                            name="direccion"
+                            id="direccion"
+                            value="{{ old('direccion') }}"
+                            placeholder="Calle y número"
+                            autocomplete="street-address"
+                            maxlength="255"
+                            required
+                        >
+
+                        @error('direccion')
+                            <p class="auth-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                </div>
+
+                <div class="auth-fila">
+
+                    <div class="auth-campo">
+                        <label for="password">
+                            Contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Ingresá una contraseña"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        @error('password')
+                            <p class="auth-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="auth-campo">
+                        <label for="password_confirmation">
+                            Confirmar contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password_confirmation"
+                            id="password_confirmation"
+                            placeholder="Repetí la contraseña"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="auth-boton">
+                    Crear cuenta
+                </button>
+
+            </form>
+
+            <div class="auth-pie-formulario">
+                ¿Ya tenés una cuenta?
+
+                <a href="{{ route('login') }}" class="auth-enlace">
+                    Iniciar sesión
+                </a>
+            </div>
+
+        </div>
+
     </div>
-</x-layouts::auth>
+
+</section>
+
+@endsection
